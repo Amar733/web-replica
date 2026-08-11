@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coronavirus Covid-19 Virus Data — Global Data Dashboard Replica</title>
+  <meta name="description" content="Data visualisations of the Covid-19 Pandemic. Match replica of covid19virusdata.com with live interactive charts, mesh gradient hero, and dot navigation.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23ea3656'/></svg>">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="/src/css/main.css">
+  <link rel="stylesheet" href="/src/css/hero.css">
+  <link rel="stylesheet" href="/src/css/charts.css">
+  <link rel="stylesheet" href="/src/css/navigation.css">
+  <link rel="stylesheet" href="/src/css/info-pane.css">
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="loader">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- Awwwards Honors Ribbon Badge -->
+  <a href="https://www.awwwards.com" target="_blank" rel="noopener" class="awwwards-badge">
+    <span>Honors</span> W.
+  </a>
+
+  <!-- Rotated Sidebar Information Trigger Button -->
+  <button class="info-sidebar-btn" aria-label="Open Information Panel">Information</button>
+
+  <!-- Sticky Right Vertical Dot Navigation -->
+  <nav class="vertical-dot-nav" aria-label="Section Navigation">
+    <button class="dot-nav-item active" title="Global Dashboard"></button>
+    <button class="dot-nav-item" title="Cases by Country"></button>
+    <button class="dot-nav-item" title="Recent Virus Growth"></button>
+    <button class="dot-nav-item" title="Virus Spread"></button>
+    <button class="dot-nav-item" title="Fatalities"></button>
+    <button class="dot-nav-item" title="Recoveries"></button>
+    <button class="dot-nav-item" title="Trajectory Trend"></button>
+  </nav>
+
+  <!-- Floating Enhancement Control Bar (Live Data, Search, Audio) -->
+  <div class="floating-enhancement-bar">
+    <input type="text" id="country-search-input" class="enhancement-input" placeholder="🔍 Search country..." aria-label="Search Country">
+    <button id="live-data-toggle-btn" class="enhancement-btn" title="Toggle Live API Data">⚡ Live API</button>
+    <button id="sound-toggle-btn" class="enhancement-btn" title="Toggle Audio Feedback">🔊 Sound On</button>
+  </div>
+
+  <!-- Main Scrollable Sections Container -->
+  <div class="snap-container">
+
+    <!-- SECTION 1: HERO LANDING -->
+    <section class="landing-section" id="hero-section">
+      <div class="hero-content-top">
+        <h1 class="hero-title-main">Covid–19</h1>
+        <h2 class="hero-subtitle-main">Global Data Dashboard</h2>
+        <p class="hero-last-updated" id="last-updated-text">Last updated: 31.05.20 • 23:59 GMT</p>
+      </div>
+
+      <div class="hero-stats-wrapper">
+        <div class="stat-card">
+          <div class="stat-number" id="stat-cases-num">0</div>
+          <div class="stat-label">Cases</div>
+          <div class="stat-delta-badge" id="stat-cases-delta">+ 124,102</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number" id="stat-fatalities-num">0</div>
+          <div class="stat-label">Fatalities</div>
+          <div class="stat-delta-badge" id="stat-fatalities-delta">+ 4,084</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number" id="stat-active-num">0</div>
+          <div class="stat-label">Active Cases</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: VIRUS CASES BY COUNTRY -->
+    <section class="s_section alt-theme" id="cases-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Virus cases by country</h2>
+          <p>Worst affected 16 countries</p>
+        </div>
+        <div class="toggle-group">
+          <button class="toggle-btn toggle-01 active">Total Cases</button>
+          <button class="toggle-btn toggle-02">Active Cases</button>
+        </div>
+      </div>
+
+      <div class="horizontal-chart-container" id="cases-chart-container">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 3: RECENT VIRUS GROWTH -->
+    <section class="s_section dark-theme" id="growth-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Recent virus growth by country</h2>
+          <p>Highest growth over last 24 hrs</p>
+        </div>
+        <div class="toggle-group">
+          <button class="toggle-btn toggle-03 active">By Number</button>
+          <button class="toggle-btn toggle-04">By Percent</button>
+        </div>
+      </div>
+
+      <div class="vertical-chart-container" id="growth-chart-container">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 4: VIRUS SPREAD BY COUNTRY -->
+    <section class="s_section alt-theme" id="spread-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Virus spread by country</h2>
+          <p>Confirmed cases in relation to population size</p>
+        </div>
+      </div>
+
+      <div class="spread-circles-grid" id="spread-circles-container">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 5: FATALITIES -->
+    <section class="s_section dark-theme" id="fatalities-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Fatalities</h2>
+          <p>Number and rate of fatalities in relation to cases</p>
+        </div>
+        <div class="toggle-group">
+          <button class="toggle-btn toggle-05 active">By Number</button>
+          <button class="toggle-btn toggle-06">By Rate</button>
+        </div>
+      </div>
+
+      <div class="horizontal-chart-container" id="fatalities-chart-container">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 6: RECOVERIES -->
+    <section class="s_section alt-theme" id="recoveries-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Recoveries</h2>
+          <p>Global recoveries compared to global fatalities</p>
+        </div>
+      </div>
+
+      <div class="recoveries-comparison-wrapper" id="recoveries-comparison-container">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 7: TREND -->
+    <section class="s_section dark-theme" id="trend-section">
+      <div class="section-header">
+        <div class="section-title-group">
+          <h2>Trend</h2>
+          <p>Trajectory of global cases over recent days</p>
+        </div>
+      </div>
+
+      <div class="trend-chart-wrapper" id="trend-chart-container">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer class="footer-section">
+      <div class="footer-credits">
+        A data visualisation project by <strong>W–Interactive</strong><br>
+        © Copyright 2020 – All Rights Reserved
+      </div>
+      <div class="social-links">
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">in</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">f</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener" class="social-icon" aria-label="Twitter">t</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- SLIDE-IN INFORMATION DRAWER -->
+  <div class="info-pane-overlay"></div>
+  <aside class="info-pane" aria-label="Information Drawer">
+    <button class="info-pane-close" aria-label="Close Information Drawer">&times;</button>
+    <div class="info-pane-content">
+      <h2>Information</h2>
+      <p>
+        The horrific Covid–19 pandemic is affecting the whole world — some countries far worse than others. This dashboard has been created for public information purposes, visualising the key data, limited to the 16 worst affected countries at any given time. It is not intended to be a comprehensive report, nor does it offer any opinion or comment. It is a simple snapshot — designed to be informative, user-friendly and easy to digest.
+      </p>
+      <p>
+        The data is sourced from a number of reliable sources<sup>*</sup> and updated daily whenever possible. The website is coded using liquid, javascript, html and css — no external libraries or plugins are used to generate the charts.
+      </p>
+      <h4>About the Developer</h4>
+      <p>
+        Andrew Winter is a British Art Director, Designer and Developer specialising in brand identity, website and UI design. Over recent years he has led data visualisation projects for a number of leading apps and brands including FIFA, Formula E, McLaren and Samsung.<br><br>
+        <a href="https://winteractive.co" target="_blank" rel="noopener" class="info-link">winteractive.co</a>
+      </p>
+    </div>
+    <div class="info-footer-credits">
+      Replica built with HTML5, CSS3 & ES6 modules • Web App Replica Project
+    </div>
+  </aside>
+
+  <!-- Application Script -->
+  <script type="module" src="/src/js/app.js"></script>
+</body>
+</html>

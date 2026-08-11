@@ -1,0 +1,318 @@
+/* Custom Chart Components & Animations */
+
+/* 1. Horizontal Bar Chart (Sections 2 & 5) */
+.horizontal-chart-container {
+  width: 100%;
+  max-width: 1050px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hbar-row {
+  display: grid;
+  grid-template-columns: 55px 1fr 100px;
+  align-items: center;
+  gap: 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.hbar-country-code {
+  font-weight: 500;
+  color: inherit;
+  letter-spacing: 0.03em;
+}
+
+.hbar-track {
+  width: 100%;
+  height: 28px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.dark-theme .hbar-track,
+.alt-theme .hbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.hbar-fill {
+  height: 100%;
+  background: var(--accent-red);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.82rem;
+  width: 0%;
+  transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 10px rgba(234, 54, 86, 0.3);
+}
+
+.hbar-fill.outside-val {
+  justify-content: flex-start;
+  padding-left: 100%;
+  color: #111115;
+}
+
+.dark-theme .hbar-fill.outside-val {
+  color: #ffffff;
+}
+
+.hbar-delta {
+  text-align: right;
+  color: var(--accent-red);
+  font-weight: 500;
+}
+
+/* 2. Vertical Column Chart (Section 3 Recent Growth) */
+.vertical-chart-container {
+  width: 100%;
+  max-width: 1050px;
+  height: 380px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.dark-theme .vertical-chart-container,
+.alt-theme .vertical-chart-container {
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+.vbar-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  position: relative;
+  flex: 1;
+  max-width: 90px;
+}
+
+.vbar-value-badge {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--accent-red);
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(234, 54, 86, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.vbar-bar {
+  width: 100%;
+  background: var(--accent-red);
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  height: 0%;
+  transition: height 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vbar-label {
+  position: absolute;
+  bottom: -2rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: inherit;
+}
+
+/* 3. Concentric Proportional Circles (Section 4 Virus Spread) */
+.spread-circles-grid {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  margin-top: 1rem;
+}
+
+.spread-circle-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.circle-visual-wrapper {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: #a5a5aa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.dark-theme .circle-visual-wrapper,
+.alt-theme .circle-visual-wrapper {
+  background: #3e3e46;
+}
+
+.circle-inner-fill {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff4b6e, #d62846);
+  width: 0%;
+  height: 0%;
+  transition: width 1s cubic-bezier(0.16, 1, 0.3, 1), height 1s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 6px 20px rgba(234, 54, 86, 0.4);
+}
+
+.circle-card-meta {
+  margin-top: 1.2rem;
+  text-align: center;
+}
+
+.circle-card-country {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: #777785;
+  margin-bottom: 0.2rem;
+}
+
+.circle-card-percent {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: inherit;
+}
+
+/* 4. Side-by-Side Recoveries Comparison (Section 6) */
+.recoveries-comparison-wrapper {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.recovery-stat-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.recovery-circle-node {
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.8s ease;
+}
+
+.recovery-circle-node.fatalities-node {
+  width: 50px;
+  height: 50px;
+  background: var(--accent-red);
+  box-shadow: 0 4px 15px rgba(234, 54, 86, 0.5);
+}
+
+.recovery-circle-node.recoveries-node {
+  width: 320px;
+  height: 320px;
+  background: #c5c5cb;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.dark-theme .recovery-circle-node.recoveries-node,
+.alt-theme .recovery-circle-node.recoveries-node {
+  background: #d1d1d8;
+  color: #111115;
+}
+
+.recovery-val-display {
+  text-align: center;
+}
+
+.recovery-val-num {
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  margin-bottom: 0.2rem;
+}
+
+.recovery-val-label {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: #777785;
+}
+
+/* 5. Global Trajectory Trend Chart (Section 7) */
+.trend-chart-wrapper {
+  width: 100%;
+  max-width: 1050px;
+  height: 400px;
+  position: relative;
+}
+
+.trend-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.trend-grid-line {
+  stroke: rgba(0, 0, 0, 0.08);
+  stroke-dasharray: 4 4;
+}
+
+.dark-theme .trend-grid-line,
+.alt-theme .trend-grid-line {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.trend-y-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: #888898;
+}
+
+.trend-path {
+  fill: none;
+  stroke: var(--accent-red);
+  stroke-width: 3;
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  transition: stroke-dashoffset 2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.trend-point {
+  fill: var(--accent-red);
+  r: 6;
+  transition: r 0.3s ease, fill 0.3s ease;
+  cursor: pointer;
+}
+
+.trend-point:hover {
+  r: 10;
+  fill: #ffffff;
+  filter: drop-shadow(0 0 8px var(--accent-red));
+}
+
+.trend-point-glow {
+  fill: rgba(234, 54, 86, 0.25);
+  r: 14;
+}
+
+.trend-x-label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  fill: inherit;
+  text-anchor: middle;
+}

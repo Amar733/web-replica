@@ -1,0 +1,128 @@
+/* Navigation Controls & Side Controls */
+
+/* Sticky Dot Navigation */
+.vertical-dot-nav {
+  position: fixed;
+  right: 2.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.dot-nav-item {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: var(--transition-smooth);
+}
+
+.dot-nav-item.active {
+  background: #ffffff;
+  border-color: #ffffff;
+  transform: scale(1.4);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.dot-nav-item:hover:not(.active) {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Rotated Vertical Information Button */
+.info-sidebar-btn {
+  position: fixed;
+  left: 2.5rem;
+  bottom: 3rem;
+  z-index: 100;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.info-sidebar-btn:hover {
+  color: #ffffff;
+}
+
+.info-sidebar-btn::before {
+  content: '';
+  width: 2px;
+  height: 16px;
+  background: var(--accent-red);
+}
+
+/* Floating Controls Bar (Creative Enhancement: Live Switch & Search & Sound) */
+.floating-enhancement-bar {
+  position: fixed;
+  bottom: 2rem;
+  right: 6rem;
+  z-index: 95;
+  background: rgba(20, 20, 26, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-light);
+  border-radius: 30px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.enhancement-input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 6px 14px;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  outline: none;
+  width: 140px;
+  transition: var(--transition-smooth);
+}
+
+.enhancement-input:focus {
+  width: 180px;
+  border-color: var(--accent-red);
+}
+
+.enhancement-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  transition: var(--transition-smooth);
+}
+
+.enhancement-btn:hover,
+.enhancement-btn.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.enhancement-btn.live-active {
+  color: var(--accent-red);
+}
